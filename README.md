@@ -68,7 +68,7 @@ If you change the email, also update `data-email` on the copy button (`id="copy-
 
 ## Change colors
 
-Theme colors are CSS custom properties at the top of `styles.css` (`--copper`, `--cyan`, `--bg`, etc.),
+Theme colors are CSS custom properties at the top of `styles.css` (`--accent`, `--bg`, etc.),
 defined separately for the dark and light themes.
 
 ## Publish changes

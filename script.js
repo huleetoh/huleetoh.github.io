@@ -10,7 +10,7 @@
   var themeToggle = document.getElementById("theme-toggle");
 
   function currentTheme() {
-    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
   function applyTheme(theme) {
@@ -22,7 +22,7 @@
       );
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f4ef" : "#0f1720");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f4ef" : "#161718");
   }
 
   applyTheme(currentTheme());
@@ -32,7 +32,7 @@
       var next = currentTheme() === "dark" ? "light" : "dark";
       applyTheme(next);
       try {
-        localStorage.setItem("theme", next);
+        localStorage.setItem("portfolio-theme-v2", next);
       } catch (e) {
         /* Storage unavailable (private mode etc.) — theme still applies for this visit. */
       }

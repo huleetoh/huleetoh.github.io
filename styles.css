@@ -1,70 +1,65 @@
 /* ==========================================================================
    Huleetoh — Portfolio styles
-   Theme colors live in the custom properties below. Change --copper / --cyan
-   to re-tint the accents site-wide.
+   Theme colors live in the custom properties below. Change --accent to re-tint the single accent site-wide.
    ========================================================================== */
 
 :root {
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
-  --radius: 14px;
+  --radius: 10px;
   --radius-sm: 9px;
   --header-h: 68px;
   --container: 1140px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---------- Dark theme (default) ---------- */
+/* ---------- Light theme (default): warm paper, charcoal ink, drafting-blue accent ---------- */
 :root,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0f1720;
-  --bg-alt: #121c27;
-  --surface: #16222f;
-  --surface-2: #1b2a39;
-  --border: #26384a;
-  --border-strong: #34506a;
-  --text: #e6edf3;
-  --text-muted: #9fb0c0;
-  --copper: #e0914f;
-  --copper-strong: #f0a868;
-  --copper-soft: rgba(224, 145, 79, 0.14);
-  --cyan: #3fd0e0;
-  --cyan-soft: rgba(63, 208, 224, 0.12);
-  --on-accent: #1a1008;
-  --grid-line: rgba(159, 176, 192, 0.08);
-  --grid-line-strong: rgba(159, 176, 192, 0.16);
-  --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
-  --header-bg: rgba(15, 23, 32, 0.82);
-  --blueprint: #0f2a44;
-  --blueprint-line: #8fc7ee;
-}
-
-/* ---------- Light theme ---------- */
 [data-theme="light"] {
   color-scheme: light;
   --bg: #f6f4ef;
-  --bg-alt: #efece5;
-  --surface: #ffffff;
-  --surface-2: #f3f0ea;
-  --border: #ddd7cc;
-  --border-strong: #c3bbad;
-  --text: #17212b;
-  --text-muted: #55636f;
-  --copper: #b8641f;
-  --copper-strong: #9c5216;
-  --copper-soft: rgba(184, 100, 31, 0.12);
-  --cyan: #0b7f90;
-  --cyan-soft: rgba(11, 127, 144, 0.1);
-  --on-accent: #ffffff;
-  --grid-line: rgba(23, 33, 43, 0.07);
-  --grid-line-strong: rgba(23, 33, 43, 0.14);
-  --shadow: 0 18px 40px -24px rgba(23, 33, 43, 0.35);
-  --header-bg: rgba(246, 244, 239, 0.85);
-  --blueprint: #e8f1f8;
-  --blueprint-line: #1f5f8b;
+  --bg-alt: #f1eee7;
+  --surface: #fcfbf8;
+  --surface-2: #f3f1eb;
+  --border: #dcd8ce;
+  --border-strong: #c4bfb3;
+  --text: #191c20;
+  --text-muted: #525860;
+  --accent: #1e4b6e;
+  --accent-strong: #163a56;
+  --accent-soft: rgba(30, 75, 110, 0.08);
+  --ink: #2b3036;          /* drawing ink for secondary SVG lines */
+  --ink-soft: rgba(25, 28, 32, 0.06);
+  --on-accent: #fcfbf8;
+  --grid-line: rgba(25, 28, 32, 0.055);
+  --grid-line-strong: rgba(25, 28, 32, 0.11);
+  --shadow: 0 10px 24px -18px rgba(25, 28, 32, 0.35);
+  --header-bg: rgba(246, 244, 239, 0.92);
+}
+
+/* ---------- Dark theme: matte warm charcoal, muted steel-blue accent ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161718;
+  --bg-alt: #191a1c;
+  --surface: #1e2022;
+  --surface-2: #242729;
+  --border: #2c2f33;
+  --border-strong: #3d4146;
+  --text: #e6e4de;
+  --text-muted: #a3a7ab;
+  --accent: #6fa3c7;
+  --accent-strong: #8bb6d4;
+  --accent-soft: rgba(111, 163, 199, 0.12);
+  --ink: #c9c7c0;
+  --ink-soft: rgba(230, 228, 222, 0.06);
+  --on-accent: #161718;
+  --grid-line: rgba(230, 228, 222, 0.045);
+  --grid-line-strong: rgba(230, 228, 222, 0.09);
+  --shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.8);
+  --header-bg: rgba(22, 23, 24, 0.92);
 }
 
 /* ---------- Reset / base ---------- */
@@ -90,11 +85,11 @@ body {
 }
 
 img, svg { max-width: 100%; display: block; }
-a { color: var(--cyan); text-decoration: none; }
+a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 :focus-visible {
-  outline: 2px solid var(--copper);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -128,7 +123,7 @@ p { margin: 0 0 1rem; }
   left: 1rem; top: -100px;
   z-index: 100;
   padding: 0.6rem 1rem;
-  background: var(--copper);
+  background: var(--accent);
   color: var(--on-accent);
   border-radius: var(--radius-sm);
   font-weight: 600;
@@ -168,7 +163,7 @@ p { margin: 0 0 1rem; }
 .brand:hover { text-decoration: none; }
 .brand-mark { width: 32px; height: 32px; }
 .brand-mark rect { fill: var(--surface-2); stroke: var(--border-strong); }
-.brand-mark path { fill: none; stroke: var(--copper); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.brand-mark path { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .nav-links {
   display: flex;
@@ -185,13 +180,13 @@ p { margin: 0 0 1rem; }
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 .nav-links a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
-.nav-links a.is-active { color: var(--copper); }
+.nav-links a.is-active { color: var(--accent); }
 .nav-links a.is-active::after {
   content: "";
   position: absolute;
   left: 0.8rem; right: 0.8rem; bottom: 0.2rem;
   height: 2px;
-  background: var(--copper);
+  background: var(--accent);
   border-radius: 2px;
 }
 
@@ -208,7 +203,7 @@ p { margin: 0 0 1rem; }
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
-.icon-btn:hover { border-color: var(--copper); }
+.icon-btn:hover { border-color: var(--accent); }
 .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .icon-moon { display: none; }
@@ -235,15 +230,15 @@ p { margin: 0 0 1rem; }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
 .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.btn-primary { background: var(--copper); color: var(--on-accent); }
-.btn-primary:hover { background: var(--copper-strong); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-strong); }
 
 .btn-ghost { border-color: var(--border-strong); color: var(--text); background: transparent; }
-.btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
 .btn-small { padding: 0.45rem 0.8rem; font-size: 0.88rem; border-radius: 8px; border-color: var(--border-strong); background: var(--surface-2); color: var(--text); }
-.btn-small:hover { border-color: var(--copper); color: var(--copper); }
-.btn-small.is-copied { border-color: var(--cyan); color: var(--cyan); }
+.btn-small:hover { border-color: var(--accent); color: var(--accent); }
+.btn-small.is-copied { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -266,22 +261,6 @@ p { margin: 0 0 1rem; }
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
   pointer-events: none;
 }
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 520px; height: 520px;
-  right: -160px; top: -200px;
-  background: radial-gradient(circle, var(--copper-soft), transparent 65%);
-  pointer-events: none;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 460px; height: 460px;
-  left: -180px; bottom: -240px;
-  background: radial-gradient(circle, var(--cyan-soft), transparent 65%);
-  pointer-events: none;
-}
 
 .hero-inner {
   position: relative;
@@ -301,13 +280,13 @@ p { margin: 0 0 1rem; }
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--accent);
 }
 .dot {
   width: 8px; height: 8px;
   border-radius: 50%;
-  background: var(--copper);
-  box-shadow: 0 0 0 4px var(--copper-soft);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 700; }
@@ -318,7 +297,7 @@ p { margin: 0 0 1rem; }
   font-size: clamp(1.15rem, 2.2vw, 1.6rem);
   font-weight: 500;
   letter-spacing: -0.005em;
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .hero-lead {
@@ -346,7 +325,7 @@ p { margin: 0 0 1rem; }
   font-size: 0.95rem;
   font-weight: 500;
 }
-.hero-links a:hover { color: var(--copper); text-decoration: none; }
+.hero-links a:hover { color: var(--accent); text-decoration: none; }
 .hero-links svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Hero schematic */
@@ -355,24 +334,24 @@ p { margin: 0 0 1rem; }
   width: 100%;
   height: auto;
   border-radius: 16px;
-  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 12px 22px rgba(25, 28, 32, 0.10));
 }
 .sch-panel { fill: var(--surface); stroke: var(--border); }
 .sch-gridline { stroke: var(--grid-line-strong); stroke-width: 1; }
-.sch-tick { fill: none; stroke: var(--copper); stroke-width: 2; }
-.sch-copper circle, .sch-copper path { fill: none; stroke: var(--copper); stroke-width: 2; stroke-linecap: round; }
+.sch-tick { fill: none; stroke: var(--accent); stroke-width: 2; }
+.sch-accent circle, .sch-accent path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
 .sch-wire { fill: none; stroke: var(--text-muted); stroke-width: 2; }
 .sch-bus { stroke-dasharray: 6 4; }
-.sch-cyan-fill { fill: var(--cyan-soft); stroke: var(--cyan); stroke-width: 2; stroke-linejoin: round; }
+.sch-ink-fill { fill: var(--ink-soft); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
 .sch-box { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1.5; }
-.sch-chip { fill: var(--copper-soft); stroke: var(--copper); stroke-width: 2; }
-.sch-pins path { stroke: var(--copper); stroke-width: 2; }
+.sch-chip { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.sch-pins path { stroke: var(--accent); stroke-width: 2; }
 .sch-scope { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
 .sch-scopegrid path { stroke: var(--grid-line-strong); stroke-width: 1; }
-.sch-trace { fill: none; stroke: var(--cyan); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.sch-trace { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .sch-label { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted); letter-spacing: 0.06em; }
 .sch-label-in { fill: var(--text); }
-.sch-strong { font-weight: 600; fill: var(--copper); }
+.sch-strong { font-weight: 600; fill: var(--accent); }
 
 /* ---------- Sections ---------- */
 .section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
@@ -385,7 +364,7 @@ p { margin: 0 0 1rem; }
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--copper);
+  color: var(--accent);
 }
 
 .section-head {
@@ -445,8 +424,8 @@ p { margin: 0 0 1rem; }
 }
 .filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
 .filter-btn.is-active {
-  background: var(--copper);
-  border-color: var(--copper);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--on-accent);
 }
 
@@ -499,7 +478,7 @@ p { margin: 0 0 1rem; }
   font-size: 0.74rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--accent);
 }
 .project-body h3 { font-size: 1.18rem; margin-bottom: 0.55rem; }
 .project-body p:not(.project-cat) { color: var(--text-muted); font-size: 0.97rem; margin-bottom: 1rem; }
@@ -527,48 +506,48 @@ p { margin: 0 0 1rem; }
 .m-grid-strong path { stroke: var(--grid-line-strong); }
 .m-frame { fill: none; stroke: var(--border-strong); stroke-width: 2; }
 .m-trace { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.m-copper { stroke: var(--copper); }
-.m-cyan { stroke: var(--cyan); }
+.m-accent { stroke: var(--accent); }
+.m-ink { stroke: var(--ink); }
 .m-dash { stroke-dasharray: 6 5; stroke-width: 1.6; }
-.m-dot { fill: var(--copper); }
+.m-dot { fill: var(--accent); }
 .m-text { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted); letter-spacing: 0.06em; }
 
-.m-ring { fill: none; stroke: var(--cyan); stroke-width: 1.4; opacity: 0.7; }
-.m-vessel { fill: var(--cyan-soft); stroke: var(--cyan); stroke-width: 1.4; }
+.m-ring { fill: none; stroke: var(--ink); stroke-width: 1.4; opacity: 0.6; }
+.m-vessel { fill: var(--ink-soft); stroke: var(--ink); stroke-width: 1.4; }
 .m-lattice rect { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
-.m-lattice rect.m-rod { fill: var(--copper-soft); stroke: var(--copper); }
+.m-lattice rect.m-rod { fill: var(--accent-soft); stroke: var(--accent); }
 .m-trefoil circle:first-child { fill: var(--surface); }
-.m-trefoil path, .m-trefoil circle:last-child { fill: var(--copper); }
+.m-trefoil path, .m-trefoil circle:last-child { fill: var(--accent); }
 
 .m-axes path { fill: none; stroke: var(--text-muted); stroke-width: 1.6; stroke-linecap: round; }
-.m-hot { fill: var(--copper-soft); stroke: var(--copper); stroke-width: 1.2; }
-.m-cold { fill: var(--cyan-soft); stroke: var(--cyan); stroke-width: 1.2; }
+.m-hot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+.m-cold { fill: var(--ink-soft); stroke: var(--ink); stroke-width: 1.2; }
 .m-piston { fill: var(--border-strong); stroke: var(--text-muted); stroke-width: 1.2; }
 .m-rod-line { stroke: var(--text-muted); stroke-width: 3; stroke-linecap: round; }
-.m-flywheel { fill: none; stroke: var(--copper); stroke-width: 2.4; }
-.m-flywheel-spokes { fill: none; stroke: var(--copper); stroke-width: 1.4; }
+.m-flywheel { fill: none; stroke: var(--accent); stroke-width: 2.4; }
+.m-flywheel-spokes { fill: none; stroke: var(--accent); stroke-width: 1.4; }
 
 .m-cube path { stroke-width: 2; }
-.m-verts circle { fill: var(--copper); }
+.m-verts circle { fill: var(--accent); }
 
 .m-gear-body { fill: var(--surface); stroke-width: 2; }
 .m-gear-inner { fill: none; stroke-width: 1.4; opacity: 0.7; }
 .m-gear-spokes { fill: none; stroke-width: 1.4; opacity: 0.7; }
 .m-teeth rect { stroke-width: 1.5; }
-.m-gear-copper .m-gear-body, .m-gear-copper .m-gear-inner, .m-gear-copper .m-gear-spokes, .m-gear-copper .m-gear-hub { stroke: var(--copper); }
-.m-gear-copper .m-teeth rect { fill: var(--copper-soft); stroke: var(--copper); }
-.m-gear-copper .m-gear-hub { fill: var(--copper-soft); stroke-width: 1.6; }
-.m-gear-cyan .m-gear-body, .m-gear-cyan .m-gear-inner, .m-gear-cyan .m-gear-hub { stroke: var(--cyan); }
-.m-gear-cyan .m-teeth rect { fill: var(--cyan-soft); stroke: var(--cyan); }
-.m-gear-cyan .m-gear-hub { fill: var(--cyan-soft); stroke-width: 1.6; }
+.m-gear-accent .m-gear-body, .m-gear-accent .m-gear-inner, .m-gear-accent .m-gear-spokes, .m-gear-accent .m-gear-hub { stroke: var(--accent); }
+.m-gear-accent .m-teeth rect { fill: var(--accent-soft); stroke: var(--accent); }
+.m-gear-accent .m-gear-hub { fill: var(--accent-soft); stroke-width: 1.6; }
+.m-gear-ink .m-gear-body, .m-gear-ink .m-gear-inner, .m-gear-ink .m-gear-hub { stroke: var(--ink); }
+.m-gear-ink .m-teeth rect { fill: var(--ink-soft); stroke: var(--ink); }
+.m-gear-ink .m-gear-hub { fill: var(--ink-soft); stroke-width: 1.6; }
 .m-tool path, .m-tool circle { fill: none; stroke: var(--text-muted); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-.m-bg-blueprint { fill: var(--blueprint); }
-.m-grid-blueprint path { stroke: var(--blueprint-line); opacity: 0.14; }
-.m-bp-line { fill: none; stroke: var(--blueprint-line); stroke-width: 2.4; stroke-linejoin: round; }
-.m-bp-thin { fill: none; stroke: var(--blueprint-line); stroke-width: 1.3; opacity: 0.85; }
-.m-bp-circuit path, .m-bp-circuit circle { fill: none; stroke: var(--copper); stroke-width: 2; stroke-linecap: round; }
-.m-bp-text { font-family: var(--font-mono); font-size: 11px; fill: var(--blueprint-line); letter-spacing: 0.08em; }
+.m-bg-blueprint { fill: var(--surface-2); }
+.m-grid-blueprint path { stroke: var(--ink); opacity: 0.12; }
+.m-bp-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.m-bp-thin { fill: none; stroke: var(--ink); stroke-width: 1.3; opacity: 0.85; }
+.m-bp-circuit path, .m-bp-circuit circle { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.m-bp-text { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted); letter-spacing: 0.08em; }
 
 /* ---------- Skills ---------- */
 .skills-grid {
@@ -589,7 +568,7 @@ p { margin: 0 0 1rem; }
   position: absolute;
   left: 0; top: 0; bottom: 0;
   width: 3px;
-  background: linear-gradient(var(--copper), var(--cyan));
+  background: var(--accent);
   opacity: 0.85;
 }
 .skill-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
@@ -599,8 +578,8 @@ p { margin: 0 0 1rem; }
   width: 40px; height: 40px;
   flex: none;
   border-radius: 10px;
-  background: var(--copper-soft);
-  color: var(--copper);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .skill-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .skill-list { list-style: none; margin: 0; padding: 0; }
@@ -618,7 +597,7 @@ p { margin: 0 0 1rem; }
   left: 0; top: 1.05em;
   width: 6px; height: 6px;
   border-radius: 1px;
-  background: var(--cyan);
+  background: var(--accent);
   transform: rotate(45deg);
 }
 
@@ -648,7 +627,7 @@ p { margin: 0 0 1rem; }
   position: absolute;
   left: 5px; top: 6px; bottom: 6px;
   width: 2px;
-  background: linear-gradient(var(--copper), var(--border));
+  background: var(--border-strong);
 }
 .timeline-item { position: relative; padding-bottom: 1.8rem; }
 .timeline-item:last-child { padding-bottom: 0; }
@@ -660,11 +639,11 @@ p { margin: 0 0 1rem; }
   width: 12px; height: 12px;
   border-radius: 50%;
   background: var(--bg-alt);
-  border: 2px solid var(--copper);
+  border: 2px solid var(--accent);
 }
 .timeline-item.is-current::before {
-  background: var(--copper);
-  box-shadow: 0 0 0 5px var(--copper-soft);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
 }
 .timeline-date {
   margin: 0 0 0.3rem;
@@ -672,12 +651,20 @@ p { margin: 0 0 1rem; }
   font-size: 0.8rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--accent);
 }
 .timeline-item h4 { font-size: 1.12rem; font-family: var(--font-display); }
-.timeline-org { margin: 0.2rem 0 0.45rem; font-weight: 600; color: var(--copper); }
+.timeline-org { margin: 0.2rem 0 0.45rem; font-weight: 600; color: var(--accent); }
 .timeline-item p:last-child { margin-bottom: 0; }
 .timeline-item > p:not(.timeline-date):not(.timeline-org) { color: var(--text-muted); }
+
+.timeline-details {
+  margin: 0.3rem 0 0;
+  padding: 0 0 0 1.1rem;
+  color: var(--text-muted);
+}
+.timeline-details li { padding: 0.15rem 0; }
+.timeline-details li::marker { color: var(--accent); }
 
 /* ---------- Contact ---------- */
 .contact-card {
@@ -722,14 +709,14 @@ p { margin: 0 0 1rem; }
   width: 40px; height: 40px;
   flex: none;
   border-radius: 10px;
-  background: var(--cyan-soft);
-  color: var(--cyan);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .contact-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .contact-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .contact-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 .contact-text a { color: var(--text); font-weight: 500; overflow-wrap: anywhere; }
-.contact-text a:hover { color: var(--copper); }
+.contact-text a:hover { color: var(--accent); }
 .copy-btn { flex: none; }
 
 .copy-status {
@@ -739,7 +726,7 @@ p { margin: 0 0 1rem; }
   margin: -0.5rem 0 0;
   min-height: 1.4em;
   font-size: 0.9rem;
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 /* ---------- Footer ---------- */
@@ -754,7 +741,7 @@ p { margin: 0 0 1rem; }
 }
 .footer-inner p { margin: 0; }
 .back-top { color: var(--text-muted); }
-.back-top:hover { color: var(--copper); }
+.back-top:hover { color: var(--accent); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
