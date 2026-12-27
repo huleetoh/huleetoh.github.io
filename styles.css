@@ -1181,3 +1181,84 @@ html.lightbox-open body { overflow: hidden; }
   .network-row { grid-template-columns: 1fr; gap: 0.3rem; padding: 0.9rem 0; }
   .resume-card { padding: 1.25rem; }
 }
+
+/* ---------- Layout and readability polish ---------- */
+.nowrap { white-space: nowrap; }
+.project-body > .chips { margin: 0.25rem 0 0; }
+.project-body > .chips + .project-link {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+.project-body > .project-link + .project-link { margin-top: 0.55rem; }
+
+@media (min-width: 601px) {
+  .skills-grid > .skill-card:last-child:nth-child(7) { grid-column: 1 / -1; }
+  .skills-grid > .skill-card:last-child:nth-child(7) .skill-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+  .skills-grid > .skill-card:last-child:nth-child(7) .skill-list li:nth-child(-n+2) {
+    border-top: 0;
+  }
+}
+@media (min-width: 981px) {
+  .contact-copy { align-self: center; }
+}
+
+@media (max-width: 600px) {
+  .contact-card { padding: 1.25rem; }
+  .contact-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+  .contact-icon { display: none; }
+  .contact-text { display: contents; }
+  .contact-label { grid-column: 1; grid-row: 1; }
+  .contact-text a {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 0.95rem;
+  }
+  .contact-item .copy-btn {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: 0;
+    padding: 0.3rem 0.65rem;
+  }
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Only the visible gallery photo should receive clicks. */
+.project-gallery.is-ready > img:not(.is-active) { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-delay: 0s !important; }
+}
+
+/* ---------- Tablet: fill the final row of the two-column project grid ---------- */
+@media (min-width: 601px) and (max-width: 980px) {
+  .project-grid > .project-card.is-last-odd {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project-card.is-last-odd > .project-media {
+    height: 100%;
+    min-height: 220px;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+  .project-card.is-last-odd > .project-body { justify-content: center; }
+}
+
+@media (max-width: 350px) {
+  .contact-text a { font-size: 0.82rem; }
+}

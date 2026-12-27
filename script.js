@@ -121,6 +121,20 @@
     });
   }
 
+  /* ---------- Return to top ----------
+     The header is sticky, so its #top anchor cannot reliably scroll the page. */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#top"]'), function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (location.hash !== "#top") history.pushState(null, "", "#top");
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      var brand = document.querySelector(".brand");
+      if (brand) brand.focus({ preventScroll: true });
+    });
+  });
+
   /* ---------- Project category filters ---------- */
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
   var cards = Array.prototype.slice.call(document.querySelectorAll(".project-card"));
@@ -139,6 +153,10 @@
         card.classList.add("is-entering");
       }
     });
+    var visibleCards = cards.filter(function (card) { return !card.hidden; });
+    cards.forEach(function (card) {
+      card.classList.toggle("is-last-odd", visibleCards.length % 2 === 1 && card === visibleCards[visibleCards.length - 1]);
+    });
     filterButtons.forEach(function (btn) {
       var active = btn.getAttribute("data-filter") === filter;
       btn.classList.toggle("is-active", active);
@@ -148,6 +166,8 @@
       filterStatus.textContent = "Showing " + shown + " project" + (shown === 1 ? "" : "s") + ".";
     }
   }
+
+  if (cards.length % 2 === 1) cards[cards.length - 1].classList.add("is-last-odd");
 
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
