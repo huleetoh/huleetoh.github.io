@@ -63,7 +63,7 @@ To add a project, copy an existing `<article>` block, paste it, and change its c
 
 ## Update contact links
 
-Search `index.html` for `jcr.engineer@gmail.com`, `linkedin.com/in/realiablereputation`, or `github.com/huleetoh`.
+Search `index.html` for `jcr.engineer@gmail.com`, `linkedin.com/in/reliablereputation`, or `github.com/huleetoh`.
 If you change the email, also update `data-email` on the copy button (`id="copy-email"`).
 
 ## Change colors
