@@ -1452,3 +1452,38 @@ html.lightbox-open body { overflow: hidden; }
     width: 24px;
   }
 }
+
+/* ---------- About: concept-to-prototype illustration ---------- */
+.about-visual {
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f6f4ef;
+  box-shadow: var(--shadow);
+}
+.about-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.about-visual figcaption {
+  padding: 0.65rem 0.9rem 0.75rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+[data-theme="dark"] .about-visual {
+  border-color: var(--border-strong);
+}
+@media (max-width: 980px) {
+  .about-visual {
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
