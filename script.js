@@ -145,6 +145,9 @@
     cards.forEach(function (card) {
       var match = filter === "all" || card.getAttribute("data-category") === filter;
       card.hidden = !match;
+      if (!match) {
+        Array.prototype.forEach.call(card.querySelectorAll("video"), function (video) { video.pause(); });
+      }
       card.classList.remove("is-entering");
       if (match) {
         shown++;
@@ -153,10 +156,7 @@
         card.classList.add("is-entering");
       }
     });
-    var visibleCards = cards.filter(function (card) { return !card.hidden; });
-    cards.forEach(function (card) {
-      card.classList.toggle("is-last-odd", visibleCards.length % 2 === 1 && card === visibleCards[visibleCards.length - 1]);
-    });
+    updateProjectLayout();
     filterButtons.forEach(function (btn) {
       var active = btn.getAttribute("data-filter") === filter;
       btn.classList.toggle("is-active", active);
@@ -167,7 +167,21 @@
     }
   }
 
-  if (cards.length % 2 === 1) cards[cards.length - 1].classList.add("is-last-odd");
+  function updateProjectLayout() {
+    var visibleCards = cards.filter(function (card) { return !card.hidden; });
+    var count = visibleCards.length;
+    cards.forEach(function (card) {
+      var index = visibleCards.indexOf(card);
+      var last = index === count - 1;
+      card.classList.toggle("is-last-odd", count % 2 === 1 && last);
+      card.classList.toggle("is-desktop-wide", count % 3 === 1 && last);
+      card.classList.toggle("is-desktop-pair", count % 3 === 2 && index >= count - 2);
+    });
+    var grid = document.getElementById("project-grid");
+    if (grid) grid.classList.add("is-balanced");
+  }
+
+  updateProjectLayout();
 
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -176,10 +190,10 @@
   });
 
   /* ---------- Project photo galleries ----------
-     Any .project-media[data-gallery] containing multiple <img> elements
+     Any .project-media[data-gallery] containing multiple images or videos
      gets its own accessible photo switcher. */
   Array.prototype.forEach.call(document.querySelectorAll("[data-gallery]"), function (gallery) {
-    var photos = Array.prototype.slice.call(gallery.querySelectorAll(":scope > img"));
+    var photos = Array.prototype.slice.call(gallery.querySelectorAll(":scope > img, :scope > video"));
     if (photos.length < 2 || gallery.classList.contains("is-ready")) return;
 
     var card = gallery.closest(".project-card");
@@ -220,7 +234,7 @@
       var dot = document.createElement("button");
       dot.type = "button";
       dot.className = "gallery-dot";
-      dot.setAttribute("aria-label", "Show photo " + (index + 1) + " of " + photos.length + ": " + label);
+      dot.setAttribute("aria-label", "Show " + (photos[index].tagName === "VIDEO" ? "video " : "photo ") + (index + 1) + " of " + photos.length + ": " + label);
       var mark = document.createElement("span");
       mark.setAttribute("aria-hidden", "true");
       dot.appendChild(mark);
@@ -235,14 +249,23 @@
       if (announce) loadAll();
       photos.forEach(function (photo, i) {
         var active = i === current;
+        if (photo.tagName === "VIDEO") {
+          if (!active) photo.pause();
+          photo.inert = !active;
+          gallery.classList.toggle("is-video-active", active);
+        }
         photo.classList.toggle("is-active", active);
         photo.setAttribute("aria-hidden", active ? "false" : "true");
       });
+      var expand = gallery.querySelector(":scope > .photo-expand");
+      if (expand) expand.hidden = photos[current].tagName === "VIDEO";
       dots.forEach(function (dot, i) {
         dot.setAttribute("aria-pressed", i === current ? "true" : "false");
       });
       if (announce) {
-        status.textContent = "Photo " + (current + 1) + " of " + photos.length + ": " + photos[current].alt;
+        var selected = photos[current];
+        var isVideo = selected.tagName === "VIDEO";
+        status.textContent = (isVideo ? "Video " : "Photo ") + (current + 1) + " of " + photos.length + ": " + (isVideo ? selected.getAttribute("aria-label") : selected.alt);
       }
     }
 
@@ -251,6 +274,7 @@
     controls.appendChild(makeArrow(1, "Next"));
 
     gallery.addEventListener("keydown", function (event) {
+      if (event.target.closest("video")) return;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       var target;
       if (event.key === "ArrowLeft") target = current - 1;
@@ -282,6 +306,16 @@
     } else {
       loadAll();
     }
+  });
+
+  /* Play only one project video at a time. */
+  var projectVideos = document.querySelectorAll(".project-gallery > video");
+  Array.prototype.forEach.call(projectVideos, function (video) {
+    video.addEventListener("play", function () {
+      Array.prototype.forEach.call(projectVideos, function (other) {
+        if (other !== video) other.pause();
+      });
+    });
   });
 
   /* ---------- Project photo lightbox ---------- */
@@ -334,7 +368,8 @@
       nav.hidden = photos.length < 2;
       counter.textContent = photos.length > 1 ? (current + 1) + " / " + photos.length : "";
       if (activeMedia && photos.length > 1) {
-        activeMedia.dispatchEvent(new CustomEvent("gallery:select", { detail: current }));
+        var slides = Array.prototype.slice.call(activeMedia.querySelectorAll(":scope > img, :scope > video"));
+        activeMedia.dispatchEvent(new CustomEvent("gallery:select", { detail: slides.indexOf(photos[current]) }));
       }
     }
 
@@ -345,6 +380,9 @@
     }
 
     function open(media, expandButton) {
+      var activeVideo = media.querySelector(":scope > video.is-active");
+      if (activeVideo) return;
+      Array.prototype.forEach.call(document.querySelectorAll(".project-gallery video"), function (video) { video.pause(); });
       photos = Array.prototype.slice.call(media.querySelectorAll(":scope > img"));
       if (!photos.length) return;
       current = 0;

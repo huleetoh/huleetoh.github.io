@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -245,20 +245,15 @@
 
           <!-- ---------- Project 1 ---------- -->
           <article class="project-card" data-category="electrical">
-            <div class="project-media">
-              <!-- PHOTO SWAP: to use a real photo, replace the <svg> below with:
-                   <img src="assets/images/beam-instrumentation.jpg" alt="Beam instrumentation hardware" loading="lazy"> -->
-              <svg class="motif" viewBox="0 0 400 240" aria-hidden="true">
-                <rect width="400" height="240" class="m-bg"/>
-                <g class="m-grid"><path d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M50 0v240M100 0v240M150 0v240M200 0v240M250 0v240M300 0v240M350 0v240"/></g>
-                <rect x="40" y="30" width="320" height="180" rx="10" class="m-frame"/>
-                <g class="m-grid m-grid-strong"><path d="M40 75h320M40 120h320M40 165h320M120 30v180M200 30v180M280 30v180"/></g>
-                <path d="M52 120h40l14-60 18 120 16-90 12 30h36l14-60 18 120 16-90 12 30h36l14-60 18 120 16-90 12 30h12" class="m-trace m-accent"/>
-                <path d="M52 150h296" class="m-trace m-ink m-dash"/>
-                <circle cx="106" cy="60" r="4" class="m-dot"/>
-                <text x="52" y="50" class="m-text">CH1 · 1 V/div</text>
-                <text x="348" y="200" class="m-text" text-anchor="end">TRIG</text>
-              </svg>
+            <div class="project-media project-gallery gallery-controls-below gallery-many-slides" data-gallery aria-label="Beam Instrumentation and SiPM detector images and video">
+              <img class="project-photo-full" src="assets/images/sipm-pcb-3d.png" alt="3D render of the Conflat SiPM detector circuit board for BNL Tandem Instrumentation" width="762" height="877" loading="lazy" decoding="async">
+              <img class="project-photo-full" src="assets/images/sipm-pcb-traces.png" alt="PCB trace routing layout for the 12-channel radial SiPM ring, IC1 through IC12" width="650" height="778" loading="lazy" decoding="async">
+              <img class="project-photo-full" src="assets/images/sipm-beamline-cad.png" alt="3D CAD render of the SiPM detector mounted in a beamline vacuum cross" width="1079" height="1071" loading="lazy" decoding="async">
+              <img class="project-photo-full" src="assets/images/sipm-preamp-board.jpg" alt="Custom RF preamplifier board with four Mini-Circuits ZX60-43-S+ amplifiers for the BNL Tandem Van de Graaff" width="1651" height="1238" loading="lazy" decoding="async">
+              <img class="project-photo-full" src="assets/images/sipm-bench-system.png" alt="Complete benchtop setup showing the SiPM detector connected by cables to the readout box" width="1000" height="274" loading="lazy" decoding="async">
+              <img class="project-photo-full" src="assets/images/sipm-interconnect-overhead.jpg" alt="Overhead view of the SiPM detector, cable interconnect, and breakout board on a blue ESD mat" width="2781" height="2950" loading="lazy" decoding="async">
+              <img class="project-photo-full" src="assets/images/sipm-sensor-cable.jpg" alt="SiPM detector head circuit board in its housing, connected to a shielded Belden cable and LEMO connector" width="1087" height="1907" loading="lazy" decoding="async">
+              <video src="assets/media/sipm-prototype-assembly.mp4" controls playsinline preload="metadata" width="720" height="1280" aria-label="Prototype assembly video for the SiPM detector"></video>
             </div>
             <div class="project-body">
               <p class="project-cat">Electrical Engineering</p>
@@ -270,48 +265,6 @@
           </article>
 
           <!-- ---------- Project 2 ---------- -->
-          <article class="project-card" data-category="energy">
-            <div class="project-media">
-              <!-- PHOTO SWAP: to use a real photo, replace the <svg> below with:
-                   <img src="assets/images/nuclear-reactor.jpg" alt="Nuclear reactor systems" loading="lazy"> -->
-              <svg class="motif" viewBox="0 0 400 240" aria-hidden="true">
-                <rect width="400" height="240" class="m-bg"/>
-                <g class="m-grid"><path d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M50 0v240M100 0v240M150 0v240M200 0v240M250 0v240M300 0v240M350 0v240"/></g>
-                <!-- flux rings -->
-                <g class="m-flux">
-                  <circle cx="200" cy="120" r="104" class="m-ring m-dash"/>
-                  <circle cx="200" cy="120" r="88" class="m-ring"/>
-                </g>
-                <!-- vessel -->
-                <circle cx="200" cy="120" r="72" class="m-frame"/>
-                <circle cx="200" cy="120" r="64" class="m-vessel"/>
-                <!-- core lattice -->
-                <g class="m-lattice">
-                  <rect x="168" y="88" width="20" height="20" rx="2"/><rect x="190" y="88" width="20" height="20" rx="2"/><rect x="212" y="88" width="20" height="20" rx="2"/>
-                  <rect x="146" y="110" width="20" height="20" rx="2"/><rect x="168" y="110" width="20" height="20" rx="2" class="m-rod"/><rect x="190" y="110" width="20" height="20" rx="2"/><rect x="212" y="110" width="20" height="20" rx="2" class="m-rod"/><rect x="234" y="110" width="20" height="20" rx="2"/>
-                  <rect x="168" y="132" width="20" height="20" rx="2"/><rect x="190" y="132" width="20" height="20" rx="2" class="m-rod"/><rect x="212" y="132" width="20" height="20" rx="2"/>
-                </g>
-                <!-- radiation trefoil (generic symbol) -->
-                <g class="m-trefoil" transform="translate(330 50)">
-                  <circle r="20" class="m-ring"/>
-                  <path d="M0 0 L-7 -12 A14 14 0 0 1 7 -12 Z"/>
-                  <path d="M0 0 L-7 -12 A14 14 0 0 1 7 -12 Z" transform="rotate(120)"/>
-                  <path d="M0 0 L-7 -12 A14 14 0 0 1 7 -12 Z" transform="rotate(240)"/>
-                  <circle r="3.5"/>
-                </g>
-                <text x="40" y="214" class="m-text">CORE · FLUX</text>
-              </svg>
-            </div>
-            <div class="project-body">
-              <p class="project-cat">Energy &amp; Thermal</p>
-              <h3>Nuclear Reactor Systems</h3>
-              <p>Prior hands-on work on nuclear reactor and engineering systems, including my role as Co-Founder &amp; COO of Defense Physics Laboratory.</p>
-              <p class="project-published"><strong><a href="https://defensephysics.com" target="_blank" rel="noopener noreferrer">Defense Physics Laboratory</a>:</strong> Coordinated reactor test schedules, tracked prototype development to <span class="nowrap">TRL 4</span>, planned the roadmap for <span class="nowrap">TRL 8–9</span>, and developed electrical power governance frameworks.</p>
-              <ul class="chips"><li>Reactor systems</li><li>Prior work</li><li>Engineering systems</li><li><span class="nowrap">TRL 4</span> prototype</li><li><span class="nowrap">TRL 8–9</span> roadmap</li><li>Test coordination</li><li>Power governance</li></ul>
-            </div>
-          </article>
-
-          <!-- ---------- Project 3 ---------- -->
           <article class="project-card" data-category="electrical">
             <div class="project-media project-gallery" data-gallery aria-label="REMtracker poster and illustration">
               <img class="project-poster" src="assets/images/remtracker-poster.jpg" alt="Stony Brook University Electrical and Computer Engineering poster for REMtracker, showing the problem, solution, functional diagram, schematic, communication, battery lifetime, and circuit board" width="2000" height="1500" loading="lazy" decoding="async">
@@ -326,7 +279,55 @@
             </div>
           </article>
 
+          <!-- ---------- Project 3 ---------- -->
+          <article class="project-card" data-category="electrical">
+            <div class="project-media project-gallery gallery-controls-below" data-gallery aria-label="Custom SFP-to-RJ45 I²C Hardware Mod photos">
+              <img class="project-photo-full" src="assets/images/sfp-mod-exterior.jpg" alt="Modified copper SFP-T transceiver with an RJ45 connector, wrapped in amber Kapton tape labeled MOD BY JULIO" width="2000" height="1126" loading="lazy" decoding="async">
+              <img class="project-photo-full" src="assets/images/sfp-mod-pcb.jpg" alt="Micro-soldered internal SFP circuit board with jumper wires, beside an annotated pinout diagram labeled GND, TX Disable, SDA, SCL, and GND" width="1126" height="2000" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <p class="project-cat">Electrical Engineering</p>
+              <h3>Custom SFP-to-RJ45 I²C Hardware Mod</h3>
+              <p>Modified a copper SFP-T transceiver module to bypass its internal EEPROM and route the I²C bus signals—clock (SCL), data (SDA), 3.3V, and ground—directly to the RJ45 connector, providing external access to the communication protocol from outside a custom chassis.</p>
+              <ul class="chips"><li>SFP hardware mod</li><li>I²C (SCL / SDA)</li><li>Micro-soldering</li><li>PCB rework</li><li>3.3V / RJ45 breakout</li></ul>
+            </div>
+          </article>
+
           <!-- ---------- Project 4 ---------- -->
+          <article class="project-card" data-category="energy">
+            <div class="project-media project-gallery gallery-controls-below" data-gallery aria-label="Electromagnetic generator CAD renders and video">
+              <img class="project-photo-full project-photo-generator" src="assets/images/reactor-em-generator-iso.webp" alt="Isometric 3D CAD render of the electromagnetic generator designed for the Stirling engine prototype" width="1105" height="901" loading="lazy" decoding="async">
+              <img class="project-photo-full project-photo-generator" src="assets/images/reactor-em-generator-section.webp" alt="Cross-section side view CAD render showing the internal coils and components of the electromagnetic generator" width="1056" height="775" loading="lazy" decoding="async">
+              <video src="assets/media/reactor-em-generator.mp4" controls playsinline preload="metadata" width="1664" height="1440" aria-label="Electromagnetic generator CAD and prototype video"></video>
+            </div>
+            <div class="project-body">
+              <p class="project-cat">Energy &amp; Thermal</p>
+              <h3>Nuclear Reactor Systems</h3>
+              <p>Prior hands-on work on nuclear reactor and engineering systems, including my role as Co-Founder &amp; COO of Defense Physics Laboratory.</p>
+              <p>This work included designing an electromagnetic generator for the Stirling engine prototype.</p>
+              <p class="project-published"><strong><a href="https://defensephysics.com" target="_blank" rel="noopener noreferrer">Defense Physics Laboratory</a>:</strong> Coordinated reactor test schedules, tracked prototype development to <span class="nowrap">TRL 4</span>, planned the roadmap for <span class="nowrap">TRL 8–9</span>, and developed electrical power governance frameworks.</p>
+              <ul class="chips"><li>Reactor systems</li><li>Prior work</li><li>Engineering systems</li><li><span class="nowrap">TRL 4</span> prototype</li><li><span class="nowrap">TRL 8–9</span> roadmap</li><li>Test coordination</li><li>Power governance</li></ul>
+            </div>
+          </article>
+
+          <!-- ---------- Project 5 ---------- -->
+          <article class="project-card" data-category="makerspace">
+            <div class="project-media project-gallery gallery-controls-below" data-gallery aria-label="Donner Model 3000 Analog Computer Replica photos">
+              <img class="project-photo-full" src="assets/images/donner-3000-front.jpg" alt="Front panel of the Donner Model 3000 Analog Computer replica, showing indicator lamps, control knobs, switches, and an analog meter" width="1440" height="1080" loading="lazy" decoding="async">
+              <img class="project-photo-full" src="assets/images/donner-3000-exhibit.jpg" alt="Julio Renta beside the Donner Model 3000 replica on display next to a Leonardo da Vinci mechanical model at the Long Island Science Center" width="1072" height="1440" loading="lazy" decoding="async">
+              <img class="project-photo-full" src="assets/images/donner-3000-wiring.jpg" alt="Powered-on bench test of the Donner Model 3000 replica with illuminated indicator lamps and exposed internal wiring harness" width="720" height="960" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <p class="project-cat">3D Modeling &amp; Makerspace</p>
+              <h3>Donner Model 3000 Analog Computer Replica</h3>
+              <p>Built a custom replica of the classic <strong>Donner Model 3000 Analog Computer</strong> for the <strong>Long Island Science Center</strong>, where it was showcased alongside Leonardo da Vinci mechanical models—featuring custom panel fabrication, indicator lamps, controls, analog metering, and internal electronics/wiring.</p>
+              <ul class="chips"><li>Analog computer replica</li><li>Museum exhibit</li><li>Long Island Science Center</li><li>Custom electronics</li><li>Fabrication</li></ul>
+              <a class="project-link" href="https://www.analogmuseum.org/english/collection/donner/3000/" target="_blank" rel="noopener noreferrer">About the Donner 3000 (Analog Museum)
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+
+          <!-- ---------- Project 6 ---------- -->
           <article class="project-card" data-category="makerspace">
             <div class="project-media">
               <!-- PHOTO SWAP: to use a real photo, replace the <svg> below with:
@@ -366,7 +367,7 @@
             </div>
           </article>
 
-          <!-- ---------- Project 5 ---------- -->
+          <!-- ---------- Project 7 ---------- -->
           <article class="project-card" data-category="makerspace">
             <div class="project-media project-gallery" data-gallery aria-label="Suffolk Makers Club welding class photos">
               <img src="assets/images/suffolk-makers-welding-closeup.jpg" alt="Close-up of hands-on welding instruction at Suffolk Makers Club, with two people in welding helmets leaning over a steel welding table as sparks fly" width="960" height="720" loading="lazy" decoding="async" style="object-position: 50% 25%;">
@@ -383,7 +384,7 @@
             </div>
           </article>
 
-          <!-- ---------- Project 6 ---------- -->
+          <!-- ---------- Project 8 ---------- -->
           <article class="project-card" data-category="makerspace">
             <div class="project-media project-gallery" data-gallery aria-label="Guile InMoov humanoid robot photos">
               <img src="assets/images/guile-hand-servos.jpg" alt="Guile's 3D-printed articulated hand and forearm with exposed servo bay and wiring on a workbench" loading="lazy" decoding="async" style="object-position: center 60%;">
@@ -404,7 +405,7 @@
             </div>
           </article>
 
-          <!-- ---------- Project 7 ---------- -->
+          <!-- ---------- Project 9 ---------- -->
           <article class="project-card" data-category="energy">
             <div class="project-media">
               <!-- PHOTO SWAP: to use a real photo, replace the <svg> below with:
@@ -442,7 +443,7 @@
             </div>
           </article>
 
-          <!-- ---------- Project 8 ---------- -->
+          <!-- ---------- Project 10 ---------- -->
           <article class="project-card" data-category="home">
             <div class="project-media project-gallery" data-gallery aria-label="Electric Shelby GT500 Go-Kart Retrofit photos">
               <img src="assets/images/gt500-kart-front.jpg" alt="Front three-quarter view of the electric Shelby GT500 go-kart, showing the Mustang grille, headlights, and hood-mounted battery box" loading="lazy" decoding="async" style="object-position: center 55%;">
@@ -457,7 +458,7 @@
             </div>
           </article>
 
-          <!-- ---------- Project 9 ---------- -->
+          <!-- ---------- Project 11 ---------- -->
           <article class="project-card" data-category="home">
             <div class="project-media">
               <!-- PHOTO SWAP: to use a real photo, replace the <svg> below with:
@@ -816,6 +817,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
