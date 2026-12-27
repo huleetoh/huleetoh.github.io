@@ -1262,3 +1262,59 @@ html.lightbox-open body { overflow: hidden; }
 @media (max-width: 350px) {
   .contact-text a { font-size: 0.82rem; }
 }
+
+/* ---------- Hero name and portrait ---------- */
+.hero-name-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.25rem;
+}
+.hero .hero-name-row > h1 {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1 / span 2;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+}
+.hero-name-row .hero-name {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  white-space: nowrap;
+}
+.hero-name-row .hero-role {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.hero-portrait {
+  grid-column: 2;
+  grid-row: 1;
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--surface), 0 6px 16px -6px rgba(25, 28, 32, 0.3);
+}
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.03);
+}
+@media (max-width: 600px) {
+  .hero-name-row { column-gap: 0.75rem; }
+  .hero-portrait { width: 80px; height: 80px; }
+  .hero .hero-name-row .hero-name {
+    font-size: clamp(1.75rem, 10.5vw, 2.6rem);
+  }
+}
+@media (max-width: 350px) {
+  .hero-name-row { column-gap: 0.6rem; }
+  .hero-portrait { width: 76px; height: 76px; }
+}
