@@ -155,6 +155,111 @@
     });
   });
 
+  /* ---------- Project photo galleries ----------
+     Any .project-media[data-gallery] containing multiple <img> elements
+     gets its own accessible photo switcher. */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gallery]"), function (gallery) {
+    var photos = Array.prototype.slice.call(gallery.querySelectorAll(":scope > img"));
+    if (photos.length < 2 || gallery.classList.contains("is-ready")) return;
+
+    var card = gallery.closest(".project-card");
+    var heading = card && card.querySelector("h3");
+    var label = gallery.getAttribute("aria-label") || (heading ? heading.textContent.trim() + " photos" : "Project photos");
+    gallery.setAttribute("role", "group");
+    gallery.setAttribute("aria-roledescription", "carousel");
+    gallery.setAttribute("aria-label", label);
+
+    var controls = document.createElement("div");
+    controls.className = "gallery-controls";
+    var status = document.createElement("span");
+    status.className = "visually-hidden";
+    status.setAttribute("aria-live", "polite");
+    status.setAttribute("aria-atomic", "true");
+    var current = 0;
+
+    function makeArrow(direction, text) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "gallery-arrow";
+      button.setAttribute("aria-label", text + " photo: " + label);
+      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+        (direction < 0 ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6") + '"/></svg>';
+      button.addEventListener("click", function () {
+        show(current + direction, true);
+      });
+      return button;
+    }
+
+    function loadAll() {
+      photos.forEach(function (photo) {
+        if (photo.loading === "lazy") photo.loading = "eager";
+      });
+    }
+
+    var dots = photos.map(function (photo, index) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "gallery-dot";
+      dot.setAttribute("aria-label", "Show photo " + (index + 1) + " of " + photos.length + ": " + label);
+      var mark = document.createElement("span");
+      mark.setAttribute("aria-hidden", "true");
+      dot.appendChild(mark);
+      dot.addEventListener("click", function () {
+        show(index, true);
+      });
+      return dot;
+    });
+
+    function show(index, announce) {
+      current = (index + photos.length) % photos.length;
+      if (announce) loadAll();
+      photos.forEach(function (photo, i) {
+        var active = i === current;
+        photo.classList.toggle("is-active", active);
+        photo.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+      dots.forEach(function (dot, i) {
+        dot.setAttribute("aria-pressed", i === current ? "true" : "false");
+      });
+      if (announce) {
+        status.textContent = "Photo " + (current + 1) + " of " + photos.length + ": " + photos[current].alt;
+      }
+    }
+
+    controls.appendChild(makeArrow(-1, "Previous"));
+    dots.forEach(function (dot) { controls.appendChild(dot); });
+    controls.appendChild(makeArrow(1, "Next"));
+
+    gallery.addEventListener("keydown", function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      var target;
+      if (event.key === "ArrowLeft") target = current - 1;
+      else if (event.key === "ArrowRight") target = current + 1;
+      else if (event.key === "Home") target = 0;
+      else if (event.key === "End") target = photos.length - 1;
+      else return;
+      event.preventDefault();
+      show(target, true);
+    });
+
+    show(0, false);
+    gallery.appendChild(controls);
+    gallery.appendChild(status);
+    gallery.classList.add("is-ready");
+
+    if ("IntersectionObserver" in window) {
+      var preload = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          loadAll();
+          preload.disconnect();
+        }
+      }, { rootMargin: "200px" });
+      preload.observe(gallery);
+    } else {
+      loadAll();
+    }
+  });
+
   /* ---------- Copy email ---------- */
   var copyBtn = document.getElementById("copy-email");
   var copyStatus = document.getElementById("copy-status");
