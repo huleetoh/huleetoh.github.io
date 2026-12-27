@@ -840,3 +840,27 @@ p { margin: 0 0 1rem; }
   text-underline-offset: 3px;
 }
 .about-body a:hover, .timeline-org a:hover, .project-published a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Project repo links ---------- */
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.project-link:hover { text-decoration-thickness: 2px; }
+.project-link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.m-verts-ink { fill: var(--border-strong); }
+.m-wifi path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.m-wifi circle { fill: var(--ink); }
+.m-robot rect, .m-robot circle, .m-robot path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.m-robot circle { stroke: var(--accent); }
+.m-callout path { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 4; }
