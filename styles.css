@@ -1311,3 +1311,57 @@ html.lightbox-open body { overflow: hidden; }
     font-size: clamp(1.65rem, 9vw, 2.1rem);
   }
 }
+
+/* Show the entire engineering poster, including its border and title. */
+.project-gallery > img.project-poster {
+  object-fit: contain;
+  object-position: center;
+  background: var(--surface-2);
+}
+/* Give the REMtracker gallery its own control bar so neither slide is covered. */
+.project-media.project-gallery:has(> .project-poster) {
+  --poster-controls-h: 42px;
+  aspect-ratio: auto;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  background: var(--surface-2);
+}
+.project-gallery:has(> .project-poster)::before {
+  content: "";
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  flex: 1 0 auto;
+}
+.project-gallery:has(> .project-poster) > img {
+  bottom: var(--poster-controls-h);
+  height: calc(100% - var(--poster-controls-h));
+}
+.project-gallery:has(> .project-poster) > .gallery-controls {
+  position: relative;
+  inset: auto;
+  flex: 0 0 var(--poster-controls-h);
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  padding: 2px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+@media (pointer: coarse) {
+  .project-media.project-gallery:has(> .project-poster) {
+    --poster-controls-h: 44px;
+  }
+}
+.project-gallery:has(> .project-poster) > .photo-expand {
+  top: auto;
+  right: 8px;
+  bottom: 5px;
+  width: 32px;
+  height: 32px;
+  box-shadow: none;
+}
