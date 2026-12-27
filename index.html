@@ -462,39 +462,14 @@
           <!-- ---------- Project 7 ---------- -->
           <article class="project-card" data-category="electrical">
             <div class="project-media">
-              <!-- PHOTO SWAP: to use a real photo, replace the <svg> below with:
-                   <img src="assets/images/remtracker.jpg" alt="REMtracker application" loading="lazy"> -->
-              <svg class="motif" viewBox="0 0 400 240" aria-hidden="true">
-                <rect width="400" height="240" class="m-bg"/>
-                <g class="m-grid"><path d="M0 40h400M0 80h400M0 120h400M0 160h400M0 200h400M50 0v240M100 0v240M150 0v240M200 0v240M250 0v240M300 0v240M350 0v240"/></g>
-                <!-- app window -->
-                <rect x="30" y="26" width="340" height="190" rx="8" class="m-frame"/>
-                <path d="M30 48h340" class="m-frame"/>
-                <circle cx="44" cy="37" r="3" class="m-dot"/><circle cx="56" cy="37" r="3" class="m-verts-ink"/><circle cx="68" cy="37" r="3" class="m-verts-ink"/>
-                <!-- raw data panel -->
-                <rect x="46" y="62" width="140" height="100" class="m-frame"/>
-                <g class="m-grid m-grid-strong"><path d="M46 87h140M46 112h140M46 137h140M81 62v100M116 62v100M151 62v100"/></g>
-                <path d="M50 112h10l4-8 4 16 4-22 4 30 4-18 4 8 5-4 4 6 5-26 4 40 4-30 4 18 4-10 5 4 4-14 4 22 4-12 5 6 4-4 5 2 5-6 4 8 5-2 5 4 5-2 5 2 6-2 6 1 6-1 6 1" class="m-trace m-accent"/>
-                <text x="116" y="178" class="m-text" text-anchor="middle">RAW DATA</text>
-                <!-- DFT panel -->
-                <rect x="200" y="62" width="110" height="100" class="m-frame"/>
-                <g class="m-grid m-grid-strong"><path d="M200 112h110M236 62v100M273 62v100"/></g>
-                <path d="M206 160v-10M214 160v-22M222 160v-48M230 160v-70M238 160v-40M246 160v-18M254 160v-30M262 160v-12M270 160v-20M278 160v-8M286 160v-14M294 160v-6M302 160v-4" class="m-trace m-ink"/>
-                <text x="255" y="178" class="m-text" text-anchor="middle">DFT</text>
-                <!-- REM detected indicator -->
-                <circle cx="340" cy="104" r="16" class="m-frame"/>
-                <circle cx="340" cy="104" r="8" class="m-dot"/>
-                <text x="340" y="140" class="m-text" text-anchor="middle">REM</text>
-                <!-- wireless link -->
-                <g class="m-wifi"><path d="M318 196a22 22 0 0 1 32 0M324 202a14 14 0 0 1 20 0"/><circle cx="334" cy="208" r="2.5"/></g>
-                <text x="46" y="204" class="m-text">SERIAL · ESP-12S</text>
-              </svg>
+              <!-- PHOTO SWAP: this card uses the illustration assets/images/remtracker.png; replace the <img> src to swap in a real photo. -->
+              <img src="assets/images/remtracker.png" alt="Illustration of a person sleeping on a pillow wearing a small coin-sized wireless EEG sensor on the temple, with wireless signal arcs to a computer screen showing theta-band spectrum spikes labeled REMtracker: Lucidity Engaged, and a soft dream cloud above." width="1280" height="720" loading="lazy" decoding="async">
             </div>
             <div class="project-body">
               <p class="project-cat">Electrical Engineering</p>
               <h3>REMtracker</h3>
-              <p>A small, compact wireless EEG with dry electrodes, designed to be comfortable enough to sleep in and roll on a pillow without disturbance. Built to help people recognize when they are in REM sleep so they can enter a lucid dreaming state and control their dreams. It pairs with a Java/JavaFX desktop app with live Raw Data and DFT displays, a serial window, and a REM detection indicator, communicating with an ESP-12S module over serial and Wi-Fi.</p>
-              <ul class="chips"><li>Wireless EEG</li><li>Dry electrodes</li><li>Lucid dreaming</li><li>JavaFX / DFT</li><li>ESP-12S</li></ul>
+              <p>A small, compact wireless EEG with dry electrodes, designed to be comfortable enough to sleep in and roll on a pillow without disturbance. Built to help people recognize when they are in REM sleep so they can enter a lucid dreaming state and control their dreams. It pairs with a Java/JavaFX desktop app that uses the Fourier transform to convert time-domain EEG voltages into the frequency and power domains, helping detect theta-band and REM activity, with live Raw Data and DFT displays, a serial window, and a REM detection indicator, communicating with an ESP-12S module over serial and Wi-Fi.</p>
+              <ul class="chips"><li>Wireless EEG</li><li>Dry electrodes</li><li>Fourier transform</li><li>Lucid dreaming</li><li>ESP-12S</li></ul>
               <a class="project-link" href="https://github.com/huleetoh/REMtracker" target="_blank" rel="noopener noreferrer">View on GitHub
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
             </div>
