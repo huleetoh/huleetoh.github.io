@@ -242,6 +242,10 @@
       show(target, true);
     });
 
+    gallery.addEventListener("gallery:select", function (event) {
+      if (typeof event.detail === "number" && event.detail !== current) show(event.detail, false);
+    });
+
     show(0, false);
     gallery.appendChild(controls);
     gallery.appendChild(status);
@@ -259,6 +263,155 @@
       loadAll();
     }
   });
+
+  /* ---------- Project photo lightbox ---------- */
+  (function () {
+    var mediaFrames = Array.prototype.slice.call(document.querySelectorAll(".project-media"));
+    var dialog = document.createElement("dialog");
+    if (typeof dialog.showModal !== "function") return;
+
+    dialog.className = "lightbox";
+    dialog.setAttribute("aria-labelledby", "lightbox-title");
+    dialog.setAttribute("aria-describedby", "lightbox-caption");
+    dialog.innerHTML =
+      '<div class="lightbox-panel">' +
+        '<div class="lightbox-header">' +
+          '<p class="lightbox-title" id="lightbox-title"></p>' +
+          '<button type="button" class="lightbox-button lightbox-close" aria-label="Close expanded photo">&times;</button>' +
+        '</div>' +
+        '<div class="lightbox-stage"><img class="lightbox-image" alt=""></div>' +
+        '<div class="lightbox-footer">' +
+          '<p class="lightbox-caption" id="lightbox-caption"></p>' +
+          '<div class="lightbox-nav">' +
+            '<button type="button" class="lightbox-button lightbox-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>' +
+            '<span class="lightbox-counter" aria-live="polite" aria-atomic="true"></span>' +
+            '<button type="button" class="lightbox-button lightbox-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(dialog);
+
+    var title = dialog.querySelector(".lightbox-title");
+    var image = dialog.querySelector(".lightbox-image");
+    var stage = dialog.querySelector(".lightbox-stage");
+    var caption = dialog.querySelector(".lightbox-caption");
+    var nav = dialog.querySelector(".lightbox-nav");
+    var counter = dialog.querySelector(".lightbox-counter");
+    var closeButton = dialog.querySelector(".lightbox-close");
+    var prev = dialog.querySelector(".lightbox-prev");
+    var next = dialog.querySelector(".lightbox-next");
+    var photos = [];
+    var current = 0;
+    var activeMedia = null;
+    var returnFocus = null;
+    var pressedOutside = false;
+
+    function render() {
+      var photo = photos[current];
+      image.src = photo.currentSrc || photo.src;
+      image.alt = photo.alt;
+      caption.textContent = photo.alt;
+      nav.hidden = photos.length < 2;
+      counter.textContent = photos.length > 1 ? (current + 1) + " / " + photos.length : "";
+      if (activeMedia && photos.length > 1) {
+        activeMedia.dispatchEvent(new CustomEvent("gallery:select", { detail: current }));
+      }
+    }
+
+    function move(delta) {
+      if (photos.length < 2) return;
+      current = (current + delta + photos.length) % photos.length;
+      render();
+    }
+
+    function open(media, expandButton) {
+      photos = Array.prototype.slice.call(media.querySelectorAll(":scope > img"));
+      if (!photos.length) return;
+      current = 0;
+      photos.forEach(function (photo, i) {
+        if (photo.classList.contains("is-active")) current = i;
+      });
+      activeMedia = media;
+      returnFocus = expandButton;
+      var card = media.closest(".project-card");
+      var heading = card && card.querySelector("h3");
+      title.textContent = heading ? heading.textContent.trim() : "Project photo";
+      render();
+      dialog.showModal();
+      document.documentElement.classList.add("lightbox-open");
+      closeButton.focus();
+    }
+
+    function close() {
+      if (dialog.open) dialog.close();
+    }
+
+    dialog.addEventListener("close", function () {
+      document.documentElement.classList.remove("lightbox-open");
+      image.removeAttribute("src");
+      if (returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
+      returnFocus = null;
+      activeMedia = null;
+    });
+
+    function isOutside(event) {
+      return event.target === dialog || event.target === stage;
+    }
+    dialog.addEventListener("pointerdown", function (event) {
+      pressedOutside = isOutside(event);
+    });
+    dialog.addEventListener("click", function (event) {
+      if (pressedOutside && isOutside(event)) close();
+      pressedOutside = false;
+    });
+
+    closeButton.addEventListener("click", close);
+    prev.addEventListener("click", function () { move(-1); });
+    next.addEventListener("click", function () { move(1); });
+
+    dialog.addEventListener("keydown", function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        if (photos.length > 1) {
+          event.preventDefault();
+          move(event.key === "ArrowLeft" ? -1 : 1);
+        }
+      } else if (event.key === "Tab") {
+        var focusable = Array.prototype.filter.call(dialog.querySelectorAll("button"), function (button) {
+          return !button.disabled && button.getClientRects().length > 0;
+        });
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    mediaFrames.forEach(function (media) {
+      var images = Array.prototype.slice.call(media.querySelectorAll(":scope > img"));
+      if (!images.length) return;
+      var card = media.closest(".project-card");
+      var heading = card && card.querySelector("h3");
+      var expand = document.createElement("button");
+      expand.type = "button";
+      expand.className = "photo-expand";
+      expand.setAttribute("aria-label", "Expand photo: " + (heading ? heading.textContent.trim() : "Project photo"));
+      expand.setAttribute("aria-haspopup", "dialog");
+      expand.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+      media.appendChild(expand);
+      media.classList.add("has-lightbox");
+      expand.addEventListener("click", function () { open(media, expand); });
+      images.forEach(function (photo) {
+        photo.addEventListener("click", function () { open(media, expand); });
+      });
+    });
+  })();
 
   /* ---------- Copy email ---------- */
   var copyBtn = document.getElementById("copy-email");
