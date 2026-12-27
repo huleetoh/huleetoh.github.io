@@ -1,4 +1,4 @@
-# Huleetoh — Portfolio
+# Julio Renta — Portfolio
 
 A free, static portfolio site published with GitHub Pages at **https://huleetoh.github.io**.
 
@@ -25,7 +25,7 @@ python3 -m http.server 8000
 ## Change the display name
 
 Search `index.html` for `DISPLAY NAME`. There are comments in the header, the hero, and the footer.
-Replace `Huleetoh` in those three places (and in the `<title>` tag) if you want your full name shown.
+The display name is Julio Renta; edit those three places (and the title tag) to change it.
 
 ## Add real project photos
 

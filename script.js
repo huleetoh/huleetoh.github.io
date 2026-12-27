@@ -1,6 +1,6 @@
-/* Huleetoh — Portfolio interactions
+/* Julio Renta — Portfolio interactions
    Theme toggle, mobile nav, active-section highlighting, project filters,
-   copy-email, and footer year. No dependencies. */
+   and copy-email. No dependencies. */
 (function () {
   "use strict";
 
@@ -210,8 +210,4 @@
       }
     });
   }
-
-  /* ---------- Footer year ---------- */
-  var year = document.getElementById("year");
-  if (year) year.textContent = String(new Date().getFullYear());
 })();
