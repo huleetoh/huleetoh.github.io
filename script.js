@@ -451,6 +451,25 @@
       }
     });
 
+    function openStandalone(photo, trigger) {
+      Array.prototype.forEach.call(document.querySelectorAll(".project-gallery video"), function (video) { video.pause(); });
+      photos = [photo];
+      current = 0;
+      activeMedia = null;
+      returnFocus = trigger;
+      title.textContent = trigger.getAttribute("data-lightbox-title") || photo.alt || "Photo";
+      render();
+      dialog.showModal();
+      document.documentElement.classList.add("lightbox-open");
+      closeButton.focus();
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lightbox-single]"), function (trigger) {
+      var photo = trigger.matches("img") ? trigger : trigger.querySelector("img");
+      if (!photo) return;
+      trigger.addEventListener("click", function () { openStandalone(photo, trigger); });
+    });
+
     mediaFrames.forEach(function (media) {
       var images = Array.prototype.slice.call(media.querySelectorAll(":scope > img"));
       if (!images.length) return;

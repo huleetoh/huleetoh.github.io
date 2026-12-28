@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -453,6 +453,31 @@
             <p class="section-kicker" id="published-title">Published Work — Sensors &amp; Particle Detection</p>
             <p class="published-text">My current published work revolves around silicon photomultipliers (SiPMs), diamond sensors, and photomultiplier tubes (PMTs) with scintillating materials, focused on sensors for particle detection, position measurement, and loss management.</p>
             <ul class="chips"><li>Silicon photomultipliers (SiPMs)</li><li>Diamond sensors</li><li>PMTs &amp; scintillators</li><li>Particle detection</li><li>Position measurement</li><li>Loss management</li></ul>
+
+            <div class="published-highlights">
+              <article class="published-item published-item-slide">
+                <div class="published-item-copy">
+                  <h3 class="published-item-title">V340 Instrumentation Board Design</h3>
+                  <p>My design of the <strong>V340</strong> general-purpose instrumentation module is featured in a JACoW IBIC conference talk. The slide shows the assembled V340 board beside its key features, including the Xilinx Zynq UltraScale+, embedded Linux, direct Ethernet, an FMC high-pin-count connector, and the VME form factor.</p>
+                  <a class="project-link" href="https://proceedings.jacow.org/ibic2023/talks/we2c03_talk.pdf" target="_blank" rel="noopener noreferrer">View JACoW IBIC Talk (PDF)
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                </div>
+                <figure class="published-slide">
+                  <button type="button" class="published-slide-button" data-lightbox-single data-lightbox-title="V340 Instrumentation Board Design" aria-haspopup="dialog" aria-label="Expand slide: V340 general purpose module">
+                    <img src="assets/images/published-v340-slide9.jpg" alt="JACoW IBIC talk slide titled V340 General purpose module, showing the assembled V340 board with an FMC mezzanine card beside a list of V340 features" width="2000" height="1125" loading="lazy" decoding="async">
+                    <span class="published-slide-expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+                  </button>
+                  <figcaption>Slide from the JACoW IBIC talk featuring the V340 design. Select the slide to view it full size.</figcaption>
+                </figure>
+              </article>
+
+              <article class="published-item">
+                <h3 class="published-item-title">Electron-Ion Collider Diamond Beam Loss Monitor Prototype</h3>
+                <p>I worked on a beam loss monitor prototype for the <strong>Electron-Ion Collider (EIC)</strong>, using <strong>diamond sensors</strong> to detect <strong>bunch-by-bunch losses</strong> at the <strong>Relativistic Heavy Ion Collider (RHIC)</strong> before its end of life. The prototype used custom readout electronics and a power supply chassis that I designed. The OSTI record is titled <em>Performance Evaluation of Fast Beam Loss Monitor Prototypes for the Electron-Ion Collider</em>.</p>
+                <a class="project-link" href="https://www.osti.gov/biblio/17383511" target="_blank" rel="noopener noreferrer">View OSTI Publication
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              </article>
+            </div>
           </div>
         </aside>
       </div>
@@ -759,6 +784,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
