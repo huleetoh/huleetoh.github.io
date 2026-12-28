@@ -1487,3 +1487,15 @@ html.lightbox-open body { overflow: hidden; }
     margin-right: auto;
   }
 }
+
+/* Classified Projects: show the complete labeled CAD render. */
+.project-media.project-media-classified {
+  aspect-ratio: 1161 / 798;
+  flex-shrink: 0;
+  background: #2a313d;
+}
+.project-media.project-media-classified > img {
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
